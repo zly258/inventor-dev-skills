@@ -28,34 +28,19 @@ Inventor Dev Skills 是一套面向 **Autodesk Inventor C# 进程内 Add-In 二�
 
 仓库以 [`SKILL.md`](./SKILL.md) 作为总入口路由，先确立开发边界与强制规则，再将具体任务分发到 `skills/` 下的 20 个专项技能：
 
-```text
-┌────────────────────────────────────────────────────────────────────────────────┐
-│                         Master Skill (SKILL.md)                                │
-│    Scope Guard | Mandatory Rules | Version Baseline | Task-to-Skill Router     │
-└───────────────────────────────────────┬────────────────────────────────────────┘
-                                        │ load only task-relevant skills
-                                        ▼
-┌────────────────────────────────────────────────────────────────────────────────┐
-│                          skills/ (20 Focused Skills)                           │
-│                                                                                │
-│  ┌───────────────────────────────────┐  ┌───────────────────────────────────┐  │
-│  │ Add-In Foundation & Interop       │  │ Core Modeling & Assemblies        │  │
-│  │ - api-map                         │  │ - documents-units-transactions    │  │
-│  │ - project-setup                   │  │ - geometry-selection-references   │  │
-│  │ - addin-lifecycle                 │  │ - sketch-modeling                 │  │
-│  │ - installation-deployment         │  │ - part-features                   │  │
-│  │ - ribbon-events                   │  │ - sheet-metal                     │  │
-│  │ - com-interop-conflicts           │  │ - assembly                        │  │
-│  └───────────────────────────────────┘  └───────────────────────────────────┘  │
-│                                                                                │
-│  ┌───────────────────────────────────┐  ┌───────────────────────────────────┐  │
-│  │ Drawings & Annotations            │  │ Data, I/O & Reliability           │  │
-│  │ - drawing-sheets-tables           │  │ - bom-properties                  │  │
-│  │ - drawing-views                   │  │ - import-export                   │  │
-│  │ - drawing-dimensions              │  │ - performance-reliability         │  │
-│  │ - drawing-annotations             │  │ - troubleshooting                 │  │
-│  └───────────────────────────────────┘  └───────────────────────────────────┘  │
-└────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    AI["AI 编码 Agent"]
+    Skill["SKILL.md：规则与路由"]
+    Base["插件与 COM"]
+    Model["零件与装配"]
+    Draw["出图与标注"]
+    Data["数据与质量"]
+    AI --> Skill
+    Skill --> Base
+    Skill --> Model
+    Skill --> Draw
+    Skill --> Data
 ```
 
 ## 快速安装

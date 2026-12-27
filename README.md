@@ -28,34 +28,19 @@ This repository covers in-process Inventor C# Add-Ins only. It explicitly exclud
 
 [`SKILL.md`](./SKILL.md) acts as the repository-level master router that establishes mandatory rules and dispatches tasks to 20 focused skills organized under `skills/`:
 
-```text
-┌────────────────────────────────────────────────────────────────────────────────┐
-│                         Master Skill (SKILL.md)                                │
-│    Scope Guard | Mandatory Rules | Version Baseline | Task-to-Skill Router     │
-└───────────────────────────────────────┬────────────────────────────────────────┘
-                                        │ load only task-relevant skills
-                                        ▼
-┌────────────────────────────────────────────────────────────────────────────────┐
-│                          skills/ (20 Focused Skills)                           │
-│                                                                                │
-│  ┌───────────────────────────────────┐  ┌───────────────────────────────────┐  │
-│  │ Add-In Foundation & Interop       │  │ Core Modeling & Assemblies        │  │
-│  │ - api-map                         │  │ - documents-units-transactions    │  │
-│  │ - project-setup                   │  │ - geometry-selection-references   │  │
-│  │ - addin-lifecycle                 │  │ - sketch-modeling                 │  │
-│  │ - installation-deployment         │  │ - part-features                   │  │
-│  │ - ribbon-events                   │  │ - sheet-metal                     │  │
-│  │ - com-interop-conflicts           │  │ - assembly                        │  │
-│  └───────────────────────────────────┘  └───────────────────────────────────┘  │
-│                                                                                │
-│  ┌───────────────────────────────────┐  ┌───────────────────────────────────┐  │
-│  │ Drawings & Annotations            │  │ Data, I/O & Reliability           │  │
-│  │ - drawing-sheets-tables           │  │ - bom-properties                  │  │
-│  │ - drawing-views                   │  │ - import-export                   │  │
-│  │ - drawing-dimensions              │  │ - performance-reliability         │  │
-│  │ - drawing-annotations             │  │ - troubleshooting                 │  │
-│  └───────────────────────────────────┘  └───────────────────────────────────┘  │
-└────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    AI["AI coding agent"]
+    Skill["SKILL.md: rules and routing"]
+    Base["Add-In / COM"]
+    Model["Parts / assembly"]
+    Draw["Drawing / dims"]
+    Data["Data / QA"]
+    AI --> Skill
+    Skill --> Base
+    Skill --> Model
+    Skill --> Draw
+    Skill --> Data
 ```
 
 ## Quick Install
