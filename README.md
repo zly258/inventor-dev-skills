@@ -1,6 +1,6 @@
 <h1 align="center">Inventor Dev Skills</h1>
 
-<p align="center">Modular agent skill library for Autodesk Inventor C# in-process Add-In development.</p>
+<p align="center"><b>Give AI coding agents practical Inventor C# Add-In rules, task-focused API references and known failure patterns to reduce costly trial and error.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

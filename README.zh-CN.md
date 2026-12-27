@@ -1,6 +1,6 @@
 <h1 align="center">Inventor Dev Skills</h1>
 
-<p align="center">面向 Autodesk Inventor C# 进程内插件（Add-In）开发的模块化 Agent 技能库。</p>
+<p align="center"><b>为 AI Agent 提供 Autodesk Inventor C# 二次开发的实战规范、API 参考和故障规避经验，减少插件开发反复试错。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
