@@ -1,6 +1,7 @@
 ---
 name: inventor-dev
 description: Master skill for Autodesk Inventor secondary development with C#. Routes Add-In, modeling, assembly, drawing, annotation, BOM, UI, deployment, and troubleshooting tasks to focused skills.
+license: Apache-2.0
 ---
 
 # Inventor C# Secondary Development
@@ -39,29 +40,30 @@ Excluded:
 
 ## Load focused skills
 
-Always load only the focused skills required for the task.
+Always load only the focused skills required for the task. This checkout contains 20 focused skills plus this master (21 total). If installing as an Agent Skill folder, clone the whole repository into a directory named `inventor-dev` so the master name and directory agree. Do not install the root file alone if you need its local routes.
 
 | Task | Skill |
 | --- | --- |
-| API object entry point / class lookup | skills/api-map/SKILL.md |
-| target framework, references, x64, WPF | skills/project-setup/SKILL.md |
-| Activate/Deactivate/AddInServer | skills/addin-lifecycle/SKILL.md |
-| .addin/install/uninstall/deployment | skills/installation-deployment/SKILL.md |
-| Path/File/Application/COM/thread conflicts | skills/com-interop-conflicts/SKILL.md |
-| documents/units/transactions/save/update | skills/documents-units-transactions/SKILL.md |
-| selection/reference keys/AttributeSets | skills/geometry-selection-references/SKILL.md |
-| sketches/profiles/work planes | skills/sketch-modeling/SKILL.md |
-| extrude/revolve/sweep/loft/hole/etc. | skills/part-features/SKILL.md |
-| sheet metal/flat pattern | skills/sheet-metal/SKILL.md |
-| occurrences/constraints/proxies | skills/assembly/SKILL.md |
-| drawing view creation/layout | skills/drawing-views/SKILL.md |
-| automatic dimensions | skills/drawing-dimensions/SKILL.md |
-| notes/balloons/center marks/GD&T | skills/drawing-annotations/SKILL.md |
-| BOM/PartsList/iProperties/material/mass | skills/bom-properties/SKILL.md |
-| Ribbon/buttons/events/WPF | skills/ribbon-events/SKILL.md |
-| STEP/DWG/DXF/PDF/translators | skills/import-export/SKILL.md |
-| slow/unstable batch automation | skills/performance-reliability/SKILL.md |
-| unknown build/load/API failure | skills/troubleshooting/SKILL.md |
+| API object entry point / class lookup | [api-map](skills/api-map/SKILL.md) |
+| target framework, references, x64, WPF | [project-setup](skills/project-setup/SKILL.md) |
+| Activate/Deactivate/AddInServer | [addin-lifecycle](skills/addin-lifecycle/SKILL.md) |
+| .addin/install/uninstall/deployment | [installation-deployment](skills/installation-deployment/SKILL.md) |
+| Path/File/Application/COM/thread conflicts | [com-interop-conflicts](skills/com-interop-conflicts/SKILL.md) |
+| documents/units/transactions/save/update | [documents-units-transactions](skills/documents-units-transactions/SKILL.md) |
+| selection/reference keys/AttributeSets | [geometry-selection-references](skills/geometry-selection-references/SKILL.md) |
+| sketches/profiles/work planes | [sketch-modeling](skills/sketch-modeling/SKILL.md) |
+| extrude/revolve/sweep/loft/hole/etc. | [part-features](skills/part-features/SKILL.md) |
+| sheet metal/flat pattern | [sheet-metal](skills/sheet-metal/SKILL.md) |
+| occurrences/constraints/proxies | [assembly](skills/assembly/SKILL.md) |
+| drawing sheet/templates/borders/tables | [drawing-sheets-tables](skills/drawing-sheets-tables/SKILL.md) |
+| drawing view creation/layout | [drawing-views](skills/drawing-views/SKILL.md) |
+| automatic dimensions | [drawing-dimensions](skills/drawing-dimensions/SKILL.md) |
+| notes/balloons/center marks/GD&T | [drawing-annotations](skills/drawing-annotations/SKILL.md) |
+| BOM/PartsList/iProperties/material/mass | [bom-properties](skills/bom-properties/SKILL.md) |
+| Ribbon/buttons/events/WPF | [ribbon-events](skills/ribbon-events/SKILL.md) |
+| STEP/DWG/DXF/PDF/translators | [import-export](skills/import-export/SKILL.md) |
+| slow/unstable batch automation | [performance-reliability](skills/performance-reliability/SKILL.md) |
+| unknown build/load/API failure | [troubleshooting](skills/troubleshooting/SKILL.md) |
 
 ## Version baseline
 
@@ -108,7 +110,7 @@ Use System.IO.Path for files and Inventor.Path for sweep/model paths.
 
 ### 4. Keep Inventor COM objects on the Inventor thread
 
-Never put live Inventor API objects in Task.Run.
+Never put live Inventor API objects in Task.Run. Do not assume an arbitrary async continuation is the Inventor UI thread; marshal explicitly and revalidate the target document before applying the DTO plan.
 
 Extract plain DTOs first, compute off-thread only when useful, then apply mutations back through the Inventor context.
 
@@ -199,3 +201,9 @@ Validate:
 - no background Inventor COM access;
 - output is correct in the target Inventor version;
 - deployment package contains the current DLL and dependencies.
+
+## Evidence and execution boundary
+
+These are development instructions, not a bundled Inventor runtime. Prefer a scratch/copied project for mutation tests; do not save, overwrite, delete, deploy machine-wide, bypass trust settings, or modify user-managed drawing data without explicit authorization for that action. Report static inspection/build, offline algorithm tests, and actual Inventor runtime validation separately. If Inventor is unavailable, provide the exact remaining manual test and do not claim a live pass.
+
+Official starting points: [Inventor API help](https://help.autodesk.com/view/INVNTOR/2026/ENU/), [Add-In development](https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-API/files/CreatingAnAddIn_Overview.htm), [runtime migration](https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-API/files/PortToNetCore_Overview.htm). These are versioned references, not promises of API availability on older installations. [Apache-2.0 license](LICENSE).

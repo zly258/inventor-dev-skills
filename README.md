@@ -48,7 +48,7 @@ flowchart TB
 Clone the repository locally so your coding agent or workspace can reference [`SKILL.md`](./SKILL.md) and the focused skill files under `skills/`:
 
 ```bash
-git clone https://github.com/zly258/inventor-dev-skills.git
+git clone https://github.com/zly258/inventor-dev-skills.git inventor-dev
 ```
 
 Prerequisites for target Inventor Add-In projects:

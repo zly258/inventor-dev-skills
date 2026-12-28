@@ -48,7 +48,7 @@ flowchart TB
 将仓库克隆到本地，以便在编码 Agent 或工作区中加载 [`SKILL.md`](./SKILL.md) 及 `skills/` 下的专项技能文件：
 
 ```bash
-git clone https://github.com/zly258/inventor-dev-skills.git
+git clone https://github.com/zly258/inventor-dev-skills.git inventor-dev
 ```
 
 目标 Inventor Add-In 项目的环境前提：
