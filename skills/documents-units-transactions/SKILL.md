@@ -8,17 +8,21 @@ license: Apache-2.0
 
 ## Check document type before casting
 
+When editing a part in place, [ActiveDocument](https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-API/files/Application_ActiveDocument.htm) returns the top-level assembly and [ActiveEditDocument](https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-API/files/Application_ActiveEditDocument.htm) returns the part.
+
+The following command targets the part being edited.
+
 ~~~csharp
-var doc = app.ActiveDocument;
+var doc = app.ActiveEditDocument;
 if (doc is null || doc.DocumentType != DocumentTypeEnum.kPartDocumentObject)
 {
-    throw new InvalidOperationException("A part document must be active.");
+    throw new InvalidOperationException("The current edit target must be a part.");
 }
 
 var part = (PartDocument)doc;
 ~~~
 
-Use the same pattern for AssemblyDocument and DrawingDocument. Do not assume ActiveDocument is non-null or of the expected type.
+For the top-level assembly BOM or the active drawing, use `app.ActiveDocument` and validate it as `AssemblyDocument` or `DrawingDocument`, respectively.
 
 ## Database units
 
@@ -122,6 +126,8 @@ When saving:
 - preserve the distinction between inspect, modify, and modify-and-save commands.
 
 ## Acceptance check and references
+
+Edit a part in place in a scratch assembly. Verify the part command reaches that part, then return to the top-level assembly and verify the guard rejects it.
 
 Use a scratch document or copy; do not claim a live Inventor pass without running the target release. On a scratch part, convert 100 mm to 10 database cm and 90 degrees to pi/2 radians. Create a feature and deliberately throw before commit; verify feature count and undo state return to baseline, with no implicit save.
 

@@ -85,7 +85,7 @@ If one product supports both runtime generations, share core source where practi
 
 ### 1. Check document type
 
-Never cast ActiveDocument blindly.
+Use `ActiveDocument` for the active top-level document and `ActiveEditDocument` for the document being edited in place. Check the chosen document for null and the expected type before casting.
 
 ### 2. Respect Inventor database units
 

@@ -12,7 +12,8 @@ Use this as a navigation cheat sheet, not as a replacement for the focused skill
 
 ~~~text
 Inventor.Application
-  ActiveDocument
+  ActiveDocument      (active top-level document)
+  ActiveEditDocument  (current edit target)
   Documents
   CommandManager
     ControlDefinitions
