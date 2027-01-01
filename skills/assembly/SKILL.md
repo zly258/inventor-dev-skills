@@ -18,6 +18,8 @@ AssemblyComponentDefinition definition = assembly.ComponentDefinition;
 ComponentOccurrences occurrences = definition.Occurrences;
 ~~~
 
+This reads the top-level assembly. To traverse a subassembly being edited in place, apply the same check to `app.ActiveEditDocument`. Both documents can be of type `AssemblyDocument`.
+
 ## Place occurrences
 
 ComponentOccurrences is the main collection for placed components.
